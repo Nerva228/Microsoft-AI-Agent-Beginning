@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; [ -x venv/bin/python ] || python3 -m venv venv; if command -v uv >/dev/null 2>&1; then uv pip install --python ./venv/bin/python -r requirements.txt jupyter nbconvert; else ./venv/bin/pip install --no-input -r requirements.txt jupyter nbconvert; fi; command -v az >/dev/null 2>&1 || (command -v uv >/dev/null 2>&1 && uv tool install azure-cli || ./venv/bin/pip install --no-input azure-cli); [ -f .env ] || cp .env.example .env; LINE=\"export PATH=\\\"$PWD/venv/bin:$HOME/.local/bin:\\$PATH\\\"\"; grep -qxF \"$LINE\" ~/.bashrc || echo \"$LINE\" >> ~/.bashrc"
+}
